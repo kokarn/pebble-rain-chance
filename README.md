@@ -4,7 +4,7 @@ Chance of rain for the **next hours**, because the built-in Weather plugin
 only exposes the full-day chance as a metric Pinion can pick. Data: Open-Meteo
 `precipitation_probability` (hourly, no API key).
 
-## Metrics (source `rain/chance`)
+## Metrics (source `weather/chance` (legacy `rain/chance` kept))
 
 | Property | Example | Notes |
 |---|---|---|
@@ -54,7 +54,7 @@ pebble build                               # -> build/plugin.pbw
 ```
 
 Built 2026-12-28 with Pebble SDK 4.44 / pebble-tool 5.5.1:
-`rain-chance-plugin.pbw` (16 KB, v0.2.0, plugin-only, nothing installs on the
+`rain-chance-plugin.pbw` (16 KB, v0.2.1, plugin-only, nothing installs on the
 watch). Tests 8/8 pass; live Open-Meteo fetch for Gothenburg verified
 through the same `propertiesOf` code (0% next hours that morning).
 

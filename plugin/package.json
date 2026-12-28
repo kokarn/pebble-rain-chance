@@ -5,9 +5,67 @@
     "configPage": "src/config.html",
     "displayName": "Rain Chance",
     "plugin": {
-      "description": "Chance of rain for the next hours (Open-Meteo), for Pinion and other plugin watchfaces. Provides rain/chance: next_3h (\"0% 10% 40%\"), next_hour, max_6h, summary, in_2_4_8h (\"10% 40% 70%\" at +2h/+4h/+8h, nearest full hour), in_2h, in_4h, in_8h and summary_2_4_8h. Uses phone location, or fixed lat/lon from settings, falling back to Gothenburg.",
+      "description": "Chance of rain for the next hours (Open-Meteo), for Pinion and other plugin watchfaces. Provides weather/chance (also rain/chance for compatibility): next_3h (\"0% 10% 40%\"), next_hour, max_6h, summary, in_2_4_8h (\"10% 40% 70%\" at +2h/+4h/+8h, nearest full hour), in_2h, in_4h, in_8h and summary_2_4_8h. Uses phone location, or fixed lat/lon from settings, falling back to Gothenburg.",
       "script": "src/plugin/index.js",
       "sources": [
+        {
+          "category": "weather",
+          "items": [
+            "chance"
+          ],
+          "properties": {
+            "max_6h": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "name": [
+              "shortText"
+            ],
+            "next_3h": [
+              "shortText",
+              "longText"
+            ],
+            "next_hour": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "place": [
+              "shortText",
+              "longText"
+            ],
+            "summary": [
+              "shortText",
+              "longText"
+            ],
+            "in_2_4_8h": [
+              "shortText",
+              "longText"
+            ],
+            "in_2h": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "in_4h": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "in_8h": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "summary_2_4_8h": [
+              "shortText",
+              "longText"
+            ]
+          },
+          "suggestedRefreshIntervalSec": 1800,
+          "supportsMultiple": false
+        },
         {
           "category": "rain",
           "items": [
@@ -93,5 +151,5 @@
   "scripts": {
     "test": "node --test test/*.test.cjs"
   },
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

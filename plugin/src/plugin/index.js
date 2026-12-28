@@ -18,7 +18,7 @@
 var STORE_KEY = 'rain-chance.coords';   // "lat,lon" override, '' = phone
 var CACHE_KEY = 'rain-chance.cache';
 var REFRESH_MS = 30 * 60 * 1000;
-var SOURCES = ['rain/chance'];
+var SOURCES = ['weather/chance', 'rain/chance'];
 var FALLBACK = { lat: 57.7089, lon: 11.9746, label: 'Gothenburg (fallback)' };
 
 function storedCoords() {
@@ -185,7 +185,7 @@ async function currentForecast() {
 
 if (typeof Pebble !== 'undefined' && Pebble.registerSourceHandler) {
   Pebble.registerSourceHandler(async function (request, respond) {
-    if (request.category !== 'rain' || request.item !== 'chance') {
+    if ((request.category !== 'weather' && request.category !== 'rain') || request.item !== 'chance') {
       respond.error('PLUGIN_UNAVAILABLE');
       return;
     }
