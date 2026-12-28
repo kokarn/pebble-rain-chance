@@ -1,0 +1,97 @@
+{
+  "author": "kokarn",
+  "name": "rain-chance",
+  "pebble": {
+    "configPage": "src/config.html",
+    "displayName": "Rain Chance",
+    "plugin": {
+      "description": "Chance of rain for the next hours (Open-Meteo), for Pinion and other plugin watchfaces. Provides rain/chance: next_3h (\"0% 10% 40%\"), next_hour, max_6h, summary, in_2_4_8h (\"10% 40% 70%\" at +2h/+4h/+8h, nearest full hour), in_2h, in_4h, in_8h and summary_2_4_8h. Uses phone location, or fixed lat/lon from settings, falling back to Gothenburg.",
+      "script": "src/plugin/index.js",
+      "sources": [
+        {
+          "category": "rain",
+          "items": [
+            "chance"
+          ],
+          "properties": {
+            "max_6h": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "name": [
+              "shortText"
+            ],
+            "next_3h": [
+              "shortText",
+              "longText"
+            ],
+            "next_hour": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "place": [
+              "shortText",
+              "longText"
+            ],
+            "summary": [
+              "shortText",
+              "longText"
+            ],
+            "in_2_4_8h": [
+              "shortText",
+              "longText"
+            ],
+            "in_2h": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "in_4h": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "in_8h": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "summary_2_4_8h": [
+              "shortText",
+              "longText"
+            ]
+          },
+          "suggestedRefreshIntervalSec": 1800,
+          "supportsMultiple": false
+        }
+      ]
+    },
+    "projectType": "plugin",
+    "sdkVersion": "3",
+    "usesPermissions": [
+      {
+        "name": "Location",
+        "reason": "To show rain chance where you are (or set fixed coordinates in settings instead)",
+        "required": false
+      },
+      {
+        "name": "Internet",
+        "parameters": {
+          "domains": [
+            "api.open-meteo.com"
+          ]
+        },
+        "reason": "To fetch the hourly rain forecast from Open-Meteo",
+        "required": true
+      }
+    ],
+    "uuid": "7a564704-ab48-4059-b8f8-e7f530050f89"
+  },
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
+  },
+  "version": "0.2.0"
+}
